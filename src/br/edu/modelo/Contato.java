@@ -57,6 +57,6 @@ public class Contato {
 
     @Override
     public String toString() {
-        return "ID: " + id + "\\nNome: " + nome + "\\nCelular: " + celular + "\\nEmail: " + email;
+        return "ID: " + id + "\nNome: " + nome + "\nCelular: " + celular + "\nEmail: " + email;
     }
 }
