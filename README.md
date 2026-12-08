@@ -4,6 +4,8 @@ Projeto didático desenvolvido em **Java** na disciplina de **Programação Orie
 
 O projeto é desenvolvido de forma incremental, com cada versão introduzindo novos conceitos, estruturas e funcionalidades.
 
+**Versão atual: V10.0.0 — JDBC e MySQL**
+
 ## 🎯 Objetivo
 
 Desenvolver uma Agenda de Contatos em Java, acompanhando a evolução das estruturas de armazenamento, da organização do código, da persistência de dados e das funcionalidades do sistema.
@@ -28,6 +30,7 @@ Desenvolver uma Agenda de Contatos em Java, acompanhando a evolução das estrut
 | **V.4.1.0** | DAO orientado a objetos | Construtor e métodos de instância |
 | **V.5.0.0** | Modelo, visão e controlador | Separação entre interação e operações da agenda |
 | **V.5.1.0** | MVC completo | Menu na visão e inicialização na classe principal |
+| **V.10.0.0** | JDBC e MySQL | Banco de dados relacional, operações SQL e persistência com DAO |
 
 ### V.0.0.0
 
@@ -121,20 +124,67 @@ O caminho do arquivo passa a ser definido no construtor de `ContatoDAO`. Se o sa
 
 A classe `AgendaView` lê e exibe os dados, e `AgendaController` executa as operações sobre os contatos. A classe `Principal` ainda coordena o menu.
 
-### V.5.1.0 — Versão atual
+### V.5.1.0
 
 A `AgendaView` passa a conduzir o menu e a chamar o controlador. A classe `Principal` carrega os contatos, conecta os componentes e inicia a visão.
+
+### V.10.0.0 — Versão atual
+
+Substituição da persistência em arquivo TXT pelo banco de dados relacional **MySQL**, utilizando **JDBC**.
+
+A arquitetura MVC foi mantida. A camada DAO passou a executar as operações SQL, enquanto a classe `Contato` recebeu o atributo `id`, utilizado para identificar cada registro.
+
+Principais alterações:
+
+- Criação do pacote `br.edu.conexao`, com as classes `Conexao` e `InicializadorBanco`.
+- Configuração centralizada da conexão JDBC com o MySQL.
+- Verificação da existência do banco `dbAgenda` e da tabela `tbContato`.
+- Solicitação de autorização antes de criar o banco ou a tabela, quando não existirem.
+- Substituição da leitura e gravação de arquivos por operações SQL.
+- Implementação do CRUD com `PreparedStatement` e `ResultSet`.
+- Pesquisa de contatos por ID ou por nome, com correspondência parcial.
+- Atualização e exclusão pelo ID do contato selecionado.
+- Persistência direta no MySQL, sem necessidade de salvar os dados ao encerrar a aplicação.
 
 ## ⚙️ Funcionalidades
 
 - ➕ Adicionar contato
 - 📋 Listar contatos
-- 🔎 Procurar contato
+- 🔎 Procurar contato por ID ou nome
 - ✏️ Alterar contato
 - 🗑️ Excluir contato
-- 💾 Persistência em arquivo (`contatos.txt`)
+- 💾 Persistência no banco de dados MySQL
 - 🚪 Sair
 - ℹ️ Informações sobre a Agenda de Contatos
+
+Cada contato possui os atributos **ID**, **nome**, **celular** e **e-mail**. O ID é gerado automaticamente pelo banco de dados.
+
+## 🗄️ Banco de dados
+
+O projeto utiliza o banco **`dbAgenda`**, com a tabela **`tbContato`**.
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `id` | `INT AUTO_INCREMENT PRIMARY KEY` | Identificador único do contato |
+| `nome` | `VARCHAR(100) NOT NULL` | Nome do contato |
+| `cel` | `VARCHAR(20)` | Número de celular |
+| `email` | `VARCHAR(100)` | Endereço de e-mail |
+
+O atributo Java `celular` corresponde à coluna `cel` no banco de dados.
+
+## 🛠️ Tecnologias utilizadas
+
+- **Java** e Programação Orientada a Objetos.
+- **Collections Framework** (`List` e `ArrayList`).
+- **JDBC (Java Database Connectivity)**.
+- **MySQL** e comandos SQL.
+- **MySQL Connector/J**.
+- **Padrão DAO** (Data Access Object).
+- **Padrão MVC** (Model-View-Controller).
+- **Tratamento de exceções** e gerenciamento de recursos com `try-with-resources`.
+- **Eclipse IDE**, **Git** e **GitHub**.
+
+A aplicação continua utilizando uma **interface textual no terminal**. A interface gráfica com Swing permanece planejada para uma versão futura.
 
 ## 📂 Estrutura do projeto
 
@@ -145,6 +195,9 @@ Agenda-Contatos/
 └── src/
     └── br/
         └── edu/
+            ├── conexao/
+            │   ├── Conexao.java
+            │   └── InicializadorBanco.java
             ├── controle/
             │   └── AgendaController.java
             ├── dao/
@@ -156,3 +209,98 @@ Agenda-Contatos/
             └── visao/
                 └── AgendaView.java
 ```
+
+## 🧩 Organização das classes
+
+| Classe | Responsabilidade |
+|---|---|
+| `Principal` | Inicializar a aplicação, preparar as dependências e iniciar a View |
+| `Contato` | Representar os dados de um contato (Model) |
+| `AgendaView` | Apresentar o menu, receber informações e exibir resultados (View) |
+| `AgendaController` | Coordenar as operações de cadastro, consulta, atualização e exclusão (Controller) |
+| `ContatoDAO` | Executar as operações SQL e converter registros em objetos `Contato` (DAO) |
+| `Conexao` | Disponibilizar conexões JDBC com o servidor MySQL e com `dbAgenda` |
+| `InicializadorBanco` | Verificar a existência do banco e da tabela e realizar sua criação quando autorizada |
+
+### Fluxo de execução
+
+```text
+Principal
+   ├── Conexao + InicializadorBanco
+   │      └── MySQL: verificação de dbAgenda e tbContato
+   └── AgendaView (menu)
+          ↕
+      AgendaController
+          ↕
+       ContatoDAO
+          ↕
+     MySQL / dbAgenda / tbContato
+```
+
+A View concentra a interação com o usuário, o Controller coordena as operações e o DAO concentra o acesso aos dados. Essa separação permite alterar a tecnologia de persistência sem transferir comandos SQL para a interface.
+
+## ⚙️ Requisitos e configuração
+
+Para executar a aplicação, precisamos de:
+
+1. **Java JDK 21** ou compatível com os recursos utilizados no projeto.
+2. **Eclipse IDE** com suporte a projetos Java.
+3. **MySQL Server** instalado e em execução.
+4. **MySQL Connector/J** adicionado ao *Build Path* do projeto.
+5. Credenciais de acesso ao MySQL configuradas no ambiente de execução.
+
+O projeto utiliza Java tradicional, **sem Maven**. Portanto, o arquivo JAR do Connector/J deve estar disponível nas bibliotecas do projeto.
+
+### Configuração da conexão
+
+A classe `Conexao` utiliza as seguintes variáveis de ambiente:
+
+| Variável | Valor padrão |
+|---|---|
+| `AGENDA_DB_URL` | `jdbc:mysql://localhost:3306/` |
+| `AGENDA_DB_USER` | `root` |
+| `AGENDA_DB_PASSWORD` | vazio |
+
+A senha deve ser configurada no ambiente local, sem ser publicada no repositório.
+
+### Execução
+
+1. Iniciar o servidor MySQL.
+2. Abrir o projeto no Eclipse.
+3. Conferir a configuração do MySQL Connector/J no *Build Path*.
+4. Configurar as variáveis de ambiente de conexão, se necessário.
+5. Localizar a classe `Principal`, no pacote `br.edu.principal`.
+6. Executar o método `main()`.
+7. Autorizar, se necessário, a criação do banco `dbAgenda` e da tabela `tbContato`.
+8. Utilizar o menu apresentado no terminal.
+
+Para conferir os registros no MySQL Workbench:
+
+```sql
+USE dbAgenda;
+
+SELECT id, nome, cel, email
+FROM tbContato
+ORDER BY id;
+```
+
+## 🧪 Validação
+
+O roteiro de testes da V10.0.0 contempla:
+
+- Inicialização com banco e tabela existentes ou ausentes.
+- Autorização e recusa de criação de estruturas.
+- Cadastro e listagem de contatos.
+- Pesquisa por ID e por nome, incluindo contatos com nomes semelhantes.
+- Atualização e exclusão do registro selecionado pelo ID.
+- Cancelamento de exclusão e tratamento de entradas inválidas.
+- Falhas de conexão e tratamento de exceções SQL.
+- Persistência dos contatos após encerrar e reiniciar a aplicação.
+
+## 🚀 Próxima versão
+
+**V11.0.0 — Interface gráfica com Java Swing**
+
+Na próxima versão, a proposta é substituir a interação textual no terminal por uma **interface gráfica desenvolvida com Java Swing**.
+
+A organização MVC e a camada DAO serão aproveitadas, concentrando as mudanças na apresentação e na interação com o usuário.
