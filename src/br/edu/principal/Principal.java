@@ -1,37 +1,51 @@
 package br.edu.principal;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.sql.SQLException;
 import java.util.Scanner;
 
+import br.edu.conexao.Conexao;
+import br.edu.conexao.InicializadorBanco;
 import br.edu.controle.AgendaController;
 import br.edu.dao.ContatoDAO;
-import br.edu.modelo.Contato;
 import br.edu.visao.AgendaView;
 
 public class Principal {
 
     public static void main(String[] args) {
+        Conexao conexao = new Conexao();
+        InicializadorBanco inicializador = new InicializadorBanco(conexao);
+        Scanner scanner = new Scanner(System.in);
+        AgendaView view = new AgendaView(scanner);
 
-        // Criar a coleção de contatos
-        List<Contato> contatos = new ArrayList<>();
+        try {
+            if (!inicializador.bancoExiste()) {
+                boolean autorizacao = view.confirmarCriacaoBanco();
 
-        // Criar o DAO e carregar os contatos
-        ContatoDAO dao = new ContatoDAO("contatos.txt");
-        dao.carregarContatos(contatos);
+                if (!inicializador.prepararBanco(autorizacao)) {
+                    System.out.println("Inicialização interrompida.");
+                    return;
+                }
+            }
 
-        // Criar o Controller
-        AgendaController controller =
-                new AgendaController(contatos, dao);
+            if (!inicializador.tabelaExiste()) {
+                boolean autorizacao = view.confirmarCriacaoTabela();
 
-        // Criar a View
-        Scanner sc = new Scanner(System.in);
-        AgendaView view = new AgendaView(sc, controller);
+                if (!inicializador.prepararTabela(autorizacao)) {
+                    System.out.println("Inicialização interrompida.");
+                    return;
+                }
+            }
 
-        // Iniciar a aplicação
-        view.iniciar();
+            ContatoDAO dao = new ContatoDAO(conexao);
+            AgendaController controller = new AgendaController(dao);
 
-        // Liberar o recurso de entrada
-        sc.close();
+            view.setController(controller);
+            view.iniciar();
+
+        } catch (SQLException e) {
+            System.out.println("Erro na inicialização: " + e.getMessage());
+        } finally {
+            scanner.close();
+        }
     }
 }
