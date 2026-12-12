@@ -28,11 +28,6 @@
     -fx-padding: 2 4 0 4;
 }
 
-.marca {
-    -fx-text-fill: #7db9ff;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-}
 
 .titulo {
     -fx-font-size: 31px;
@@ -49,21 +44,8 @@
     -fx-padding: 0 4 0 0;
 }
 
-.resumo-legenda {
-    -fx-text-fill: #8fa8c7;
-    -fx-font-size: 10px;
-    -fx-font-weight: bold;
-}
 
-.resumo-valor {
-    -fx-text-fill: #d8eaff;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-}
 
-.logo-agenda {
-    -fx-effect: dropshadow(gaussian, rgba(42, 126, 219, 0.24), 16, 0.18, 0, 3);
-}
 
 .marca-logo {
     -fx-text-fill: #9ab5d4;

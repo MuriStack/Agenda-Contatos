@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.geometry.Rectangle2D?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
@@ -31,14 +28,7 @@
                     <Label styleClass="titulo" text="Agenda de contatos" />
                 </VBox>
                 <HBox alignment="CENTER_RIGHT" spacing="20" styleClass="cabecalho-lateral">
-                    <VBox alignment="CENTER" spacing="3">
-                        <ImageView fitHeight="50" fitWidth="50" preserveRatio="true"
-                                   smooth="true" mouseTransparent="true" styleClass="logo-agenda">
-                            <image><Image url="@images/fundo.png" /></image>
-                            <viewport><Rectangle2D minX="245" minY="45" width="765" height="765" /></viewport>
-                        </ImageView>
-                        <Label styleClass="marca-logo" text="Horizon Earth" />
-                    </VBox>
+                    <Label styleClass="marca-logo" text="JAVA · JAVAFX · MYSQL" />
                 </HBox>
             </HBox>
 
@@ -130,7 +120,7 @@
         <HBox alignment="CENTER_LEFT" spacing="14" styleClass="rodape">
             <Label fx:id="totalContatos" styleClass="contador-rodape" text="0 cadastrados" />
             <Label styleClass="rodape-texto"
-                   text="Horizon Earth  ·  Selecione um contato para editar ou remover." />
+                   text="Agenda de Contatos · Selecione um contato para editar ou remover." />
         </HBox>
     </bottom>
 </BorderPane>
