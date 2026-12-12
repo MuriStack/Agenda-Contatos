@@ -15,7 +15,7 @@ public class App extends Application {
         Scene cena = new Scene(loader.load(), 1120, 760);
         cena.getStylesheets().add(Objects.requireNonNull(
             App.class.getResource("estilo.css")).toExternalForm());
-        janela.setTitle("Horizon Earth | Agenda de contatos");
+        janela.setTitle("Agenda de Contatos");
         janela.setScene(cena);
         janela.setMinWidth(900);
         janela.setMinHeight(660);
