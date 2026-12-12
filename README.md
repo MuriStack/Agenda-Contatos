@@ -63,7 +63,6 @@ Para iniciar diretamente pelo Maven, com o banco já configurado e DB_SENHA defi
     │       └── schema.sql
     ├── resources/
     │   ├── com/mycompany/agendacontatos/
-    │   │   ├── images/
     │   │   ├── estilo.css
     │   │   └── primary.fxml
     │   └── icons/
